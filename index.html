@@ -333,6 +333,8 @@ const NOTA={
  emb:"<strong>Embarazo o lactancia:</strong> puede necesitar más comida que la indicada. Usa quesos pasteurizados y carne, huevo y pescado bien cocidos. Consulta su alimentación con su médico.",
  otra:"<strong>Otra enfermedad:</strong> el menú no está adaptado a ella. Enséñaselo a su médico antes de usarlo; sus indicaciones van primero."};
 const cuidados=()=>{const k=Object.keys(NOTA).filter(x=>x=="menor"?menor():hay(x));return k.length?`<details class="box"><summary><strong>Cuidados de salud para este menú</strong></summary>${k.map(x=>`<p>${NOTA[x]}</p>`).join("")}<p class="m">Es una guía general. No sustituye al médico ni al nutriólogo.</p></details>`:""};
+// Lista de compras en texto, agrupada, para copiar o mandar por WhatsApp
+function listaTxt(){const c=calc(),h=["*Lista de compras*"];CATS.forEach(ct=>{const l=Object.keys(c.need).filter(i=>I[i].c==ct);if(l.length)h.push("\n*"+ct+"*",...l.map(i=>"- "+I[i].n+(I[i].u=="sí"?"":": ")+comp(i,c.need[i]).t))});if(S.extra.length)h.push("\n*Otras cosas*",...S.extra.map(x=>"- "+x));return h.join("\n")}
 function vMenu(c){
  if(!S.plan)return`<div class="box"><p><strong>Primero anota lo que tienes en casa.</strong> Marca todo; yo escojo lo que combina y te armo desayuno, colaciones, comida y cena para 7 días.</p>${B("ir","Anotar lo que tengo",'data-v="casa"',"p w")}</div>${B("nuevo","Hacer mi menú","","w")}`;
  let h=`<div class="dias">`;
@@ -378,7 +380,7 @@ function vCasa(){
 function vCompras(c){const ids=Object.keys(c.need);let h="";
  if(!S.plan)h+=`<div class="box"><p>Haz tu menú y aquí aparecerá lo que te falta.</p>${B("nuevo","Hacer mi menú","","p w")}</div>`;
  else if(!ids.length)h+='<div class="box"><p style="margin:0"><strong>No te falta nada para este menú.</strong></p></div>';
- else{h+=`<p style="margin-top:0"><strong>Para toda la semana y ${pers().length>1?pers().length+" personas":"1 persona"}.</strong></p>`+'<p class="m">Al tocar «Comprado» pasa a tu cocina.</p>';
+ else{h+=`<p style="margin-top:0"><strong>Para toda la semana y ${pers().length>1?pers().length+" personas":"1 persona"}.</strong></p>`+'<p class="m">Al tocar «Comprado» pasa a tu cocina.</p>'+B("wa","Enviar lista por WhatsApp","","p w g");
  CATS.forEach(ct=>{const l=ids.filter(i=>I[i].c==ct);if(l.length)h+=`<h2><i aria-hidden="true">${EMO[CATS.indexOf(ct)]}</i>${ct}</h2>`+l.map(i=>`<div class="it"><span class="n">${esc(I[i].n)}<small>${comp(i,c.need[i]).t||"si no tienes"}</small></span>${B("comprado","✓ Comprado",`data-v="${i}"`)}</div>`).join("")});
  h+=`<p></p><div class="r">${B("todo","Compré todo")}${B("copiar","Copiar lista")}</div>`}
  const uso=Object.keys(c.total).filter(i=>S.casa[i]>0&&!c.need[i]);
@@ -475,7 +477,8 @@ const A={
   const id="u"+Date.now();S.ing.push({id,n,c:$("#nc").value,u:$("#nu").value});cat();suma(id,+$("#nq").value||MUCHO);save();cierra();draw();toast("Producto guardado.")},
  comprado(i){suma(i,comp(i,calc().need[i]||0).q);save();draw();toast(I[i].n+" ya está en tu cocina.")},
  todo(){if(!confirm("¿Pasar toda la lista a tu cocina completa?"))return;{const n=calc().need;Object.keys(n).forEach(i=>suma(i,comp(i,n[i]).q))}save();draw()},
- copiar(){const c=calc(),t=Object.keys(c.need).map(i=>"- "+I[i].n+(I[i].u=="sí"?"":": ")+comp(i,c.need[i]).t).concat(S.extra.map(x=>"- "+x)).join("\n");
+ wa(){const u="https://wa.me/?text="+encodeURIComponent(listaTxt()),v=window.open(u,"_blank");if(v)v.opener=null;else location.href=u},
+ copiar(){const t=listaTxt();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Lista copiada.")).catch(()=>abre(`<h2>Lista de compras</h2><textarea rows="12">${esc(t)}</textarea><p></p>${B("cerrar","Cerrar","","w")}`))},
  xa(){const v=$("#ex").value.trim();if(!v)return;S.extra.push(v);save();draw();if(malo(v))toast("Ojo: alguien en casa no puede comerlo.")},
  xq(i){S.extra.splice(+i,1);save();draw()}, nrec:()=>acc?dRec():pro("Agregar tus propias recetas es parte de la versión PRO."),
