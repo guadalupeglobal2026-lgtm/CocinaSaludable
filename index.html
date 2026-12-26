@@ -52,6 +52,7 @@ video{display:block;width:min(78%,280px);height:auto;aspect-ratio:9/16;margin:0 
 button.g{min-height:58px;font-size:19px;margin-bottom:10px}.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border:1px solid var(--v2);border-radius:10px;padding:13px 14px;color:var(--v2);background:#fff}.btn.p{background:var(--v2);color:#fff}
 #pasos{scroll-margin-top:12px;padding-top:8px}#pasos h2{font-size:24px;color:var(--v)}.paso{display:flex;gap:14px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:12px}.paso>b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-size:20px}.paso>div{flex:1;min-width:0}.paso h3{margin:5px 0 8px;font-size:19px}.paso p{margin:0 0 10px}.precio{font-size:24px;font-weight:800;color:var(--v)}.tabs{margin:8px 0}.tabs button[aria-pressed=true]{background:var(--cl);border-color:var(--v2);color:var(--v)}
 .tg input::placeholder{font-size:14px}.tg input::-webkit-inner-spin-button{display:none}
+.pro{background:var(--cal);color:#241300;border-radius:8px;padding:1px 9px;font-size:.8em}.ben{list-style:none;padding:0;margin:0 auto 16px;width:fit-content}.ben li{margin:7px 0}.ben li::before{content:"✓";color:var(--v2);font-weight:800;margin-right:9px}
 </style></head><body>
 <header><img src="logo.webp" alt="Cooking Saludable" width="74" height="74"><div><h1 id="ti">Mi menú</h1><p id="su"></p></div></header><main id="app"></main>
 <nav aria-label="Secciones"><button data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2v4M15 2v4M5 10h14M9 14h6M9 17h4"/></svg>Menú</button><button data-tab="casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>En casa</button><button data-tab="compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h9L20 7H7M10 20h.01M17 20h.01"/></svg>Compras</button><button data-tab="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 .01M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Ajustes</button></nav>
@@ -136,7 +137,45 @@ perejil|Perejil|Especias y hierbas|sí|0|perejil|1
 sal|Sal|Especias y hierbas|sí|0|sal|1
 tomillo|Tomillo|Especias y hierbas|sí|0|tomillo|1`;
 // id|tiempos (d,s,c,n)|lonchera|minutos|nombre|ingredientes por persona|preparación
-const DEMO="";
+const DEMO=`qnop|d,n|0|8|Quesadillas de panela con nopales|tortilla 2,panela 70,nopal 100|Rellena las tortillas con panela y nopales cocidos. Dora en comal, sin aceite.|https://archive.canolainfo.org/espanol/recipes/quesadillas-de-nopales-y-requeson
+qcha|d,n|0|10|Quesadillas de panela con champiñones|tortilla 2,panela 70,champ 80|Saltea los champiñones hasta que suelten el agua. Rellena las tortillas y dora en comal.|
+ypap|d|0|5|Yogur con papaya, chía y amaranto|yogur 200,papaya 150,chia 10,amaranto 15,almendra 10|Mezcla yogur y chía la noche anterior. En la mañana agrega lo demás.|
+ypla|d|0|5|Yogur con plátano y amaranto|yogur 200,platano 1,amaranto 15,chia 10|Mezcla yogur y chía la noche anterior. Agrega plátano y amaranto al servir.|
+tcal|d,n|0|8|Tacos de pollo con calabacita|tortilla 2,pollo 100,calabacita 120,aguacate 0.25,aceite 5|Saltea la calabacita con orégano 5 minutos. Agrega pollo cocido y sirve con aguacate.|
+tnop|d,n|0|8|Tacos de pollo con nopales|tortilla 2,pollo 100,nopal 100,aceite 5|Calienta el pollo cocido con los nopales cocidos y orégano. Sirve en tortillas.|
+hnop|d,n|0|10|Huevo revuelto con nopales|huevo 2,nopal 100,tortilla 2,aceite 3|Calienta los nopales ya cocidos con el aceite. Agrega el huevo batido y revuelve hasta que esté bien cocido. Sirve con las tortillas.|
+hcal|d,n|0|12|Huevo con calabacita|huevo 2,calabacita 100,tortilla 2,aceite 3|Saltea la calabacita en cubos con orégano 5 minutos. Agrega el huevo batido y revuelve hasta que esté bien cocido.|
+avpl|d|0|8|Avena con plátano|avena 45,leche 240,platano 0.5,chia 6|Cocina la avena con la leche 6 minutos. Agrega plátano y chía al servir.|
+dfri|d,n|0|8|Tostadas de frijol con panela|tostada 2,frijol 40,panela 50,aguacate 0.25|Machaca frijoles ya cocidos, sin manteca. Unta y termina con panela y aguacate.|
+ppan|d|0|10|Papa con panela y aguacate|papa 180,panela 70,aguacate 0.25|Calienta la papa cocida, machácala un poco y cubre con panela, aguacate y cilantro.|
+pahu|d|0|10|Pan tostado con aguacate y huevo|pan 2,aguacate 0.25,huevo 1|Cuece el huevo 10 minutos en agua hirviendo. Tuesta el pan, unta el aguacate y pon encima el huevo en rebanadas.|
+splat|s|1|1|Plátano|platano 1|Bien maduro cae más suave.|
+spera|s|1|1|Pera|pera 1|Madura; sin cáscara si te cae mejor.|
+sman|s|1|10|Manzana cocida con canela|manzana 1|Pélala y cuécela en cubos con poca agua y canela, sin azúcar.|
+spep|s|1|5|Panela con pepino|panela 40,pepino 100|Pepino sin cáscara. Llévalo frío.|
+salm|s|1|1|Almendras|almendra 20|Un puñito por persona.|
+snar|s|1|1|Naranja|naranja 1|En gajos, para aprovechar la fibra.|
+syog|s|1|1|Yogur natural|yogur 150|Llévalo frío.|
+spapa|s|1|3|Papaya|papaya 200|Llévala picada en un recipiente cerrado.|
+cpza|c|1|10|Tazón de pollo, arroz, zanahoria y chayote|pollo 130,arroz 50,zanahoria 80,chayote 120,aceite 5|Con todo ya cocido, calienta y agrega aceite, orégano y cilantro.|
+cate|c|1|10|Ensalada de atún con papa y zanahoria|atun 1,papa 150,zanahoria 80,aguacate 0.25,aceite 5|Mezcla todo ya cocido con cilantro. Agrega el aguacate al servir. Se come fría.|https://www.elespectador.com/gastronomia-y-recetas/atun-con-verduras-a-la-vinagreta-una-receta-muy-saludable/
+cbre|c|1|20|Res con brócoli y papa|res 130,brocoli 120,papa 150,aceite 5|Dora la carne con el aceite y ajo hasta que esté bien cocida. Agrega el brócoli y la papa ya cocida. Tapa 5 minutos.|
+clen|c|1|30|Lentejas con pollo y zanahoria|lenteja 50,pollo 80,zanahoria 80,calabacita 80|Pica el pollo y las verduras en cubos chicos. Pon todo en una olla con las lentejas, laurel y agua que cubra. Tapa y cuece 30 minutos, hasta que las lentejas estén suaves y el pollo bien cocido.|
+ccer|c|1|25|Lomo de cerdo con camote y ejotes|cerdo 130,camote 150,ejote 100,aceite 5|Corta el lomo en cubos y dóralo hasta que esté bien cocido. Sirve con camote y ejotes cocidos.|
+caar|c|1|10|Arroz con atún y verduras|atun 1,arroz 50,calabacita 100,zanahoria 80,aceite 5|Saltea las verduras 6 minutos y mezcla con el arroz cocido y el atún escurrido.|
+cpci|c|1|12|Pollo al cilantro con papa y calabacita|pollo 130,papa 150,calabacita 150,aceite 5|Licúa cilantro con un poco de caldo y el aceite. Calienta ahí el pollo y las verduras cocidas.|
+xver|c|1|25|Sopa de pollo, verduras y jitomate|pollo 130,jitomate 120,cebolla 30,calabacita 100,zanahoria 80,tortilla 2|Licúa jitomate, cebolla y ajo con una taza de agua y cuela. Hierve 10 minutos. Agrega más agua, verduras picadas y pollo ya cocido; cuece 15 minutos.|https://www.gastrolabweb.com/recetas/2020/11/18/comida-para-el-frio-prepara-una-deliciosa-calientita-sopa-de-verduras-4283.html
+ncre|n|0|10|Crema de calabaza con pollo|calabaza 250,leche 100,pollo 100,tortilla 1|Licúa la calabaza cocida con la leche. Calienta y sirve con pollo deshebrado.|https://www.consumer.es/alimentacion/crema-de-calabaza.html
+ntat|n|0|5|Tostadas de atún con aguacate|tostada 2,atun 1,aguacate 0.25,zanahoria 50|Unta el aguacate y agrega atún, zanahoria cocida y cilantro. Sin mayonesa.|
+ntpo|n|0|5|Tostadas de pollo con aguacate|tostada 2,pollo 100,aguacate 0.25,zanahoria 50|Unta el aguacate y agrega pollo deshebrado, zanahoria cocida y cilantro.|
+nesp|n|0|10|Espinacas y champiñones con panela|espinaca 100,champ 100,panela 70,tortilla 1,aceite 5|Saltea champiñones 5 minutos, agrega espinaca 2 minutos y al final la panela.|
+ncal|n|0|10|Calabacitas con panela|calabacita 200,panela 70,tortilla 1,aceite 5|Saltea la calabacita con orégano 7 minutos y termina con la panela.|https://grupoanimal.mx/gastronomia/recetas/receta-calabacitas-con-queso
+npch|n|0|10|Pollo con champiñones y chayote|pollo 100,champ 80,chayote 120,tortilla 1,aceite 5|Saltea los champiñones y calienta ahí el pollo y el chayote cocidos.|
+paat|n|0|8|Sándwich de atún|pan 2,atun 1,yogur 30,lechuga 30|Mezcla el atún escurrido con el yogur y perejil. Rellena el pan con la mezcla y la lechuga.|
+papo|d,n|0|8|Sándwich de pollo con aguacate|pan 2,pollo 100,aguacate 0.25,lechuga 30|Unta el aguacate en el pan. Rellena con pollo ya cocido y lechuga.|
+nbro|n|0|12|Brócoli con papa y panela|brocoli 150,papa 100,panela 70,aceite 5|Cuece el brócoli al vapor 5 minutos. Mézclalo con la papa ya cocida, el aceite y la panela en cubos.|
+nalu|n|0|12|Alubias con calabacita y panela|alubia 40,calabacita 120,panela 60,aceite 5|Saltea la calabacita con tomillo, agrega alubias ya cocidas y termina con panela.|
+ngar|n|0|12|Garbanzos con acelgas y panela|garbanzo 40,acelga 100,panela 60,aceite 5|Saltea las acelgas 4 minutos, agrega garbanzos ya cocidos y termina con panela.|`; // platillos de la versión gratis
 let REC=DEMO,PRUEBA=[];
 const SL=[["d","Desayuno","7:30"],["s","Colación","10:30"],["c","Comida","14:00"],["s","Colación","17:00"],["n","Cena","19:00"]];
 const CATS=["Carnes, pescado y huevo", "Lácteos", "Verduras", "Frutas", "Leguminosas y legumbres", "Enlatados", "Cereales, pan y tortillas", "Semillas y aceites", "Especias y hierbas"],DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -225,9 +264,13 @@ const EMO=["🍗","🧀","🥕","🍎","🫘","🥫","🌽","🥜","🌿"],EMS=[
 const cfg=k=>String((window.DATOS||{})[k]||"").trim();
 const instalada=()=>matchMedia("(display-mode: standalone)").matches||!!navigator.standalone;
 const visto=v=>{try{if(v)localStorage.setItem("mi-menu-video","1");return!!localStorage.getItem("mi-menu-video")}catch(e){return false}};
-let fase=instalada()||visto()?"compra":"video";
-function aCompra(){visto(1);fase="compra";try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(demo){draw();scrollTo(0,0)}}
-document.addEventListener("ended",e=>{if(e.target.id=="vid"&&demo&&fase=="video"&&!$("#dlg").open)aCompra()},true);
+let fase="compra",motivo="";
+const usoGratis=()=>!!S.gratis,finGratis=()=>S.gratis&&S.plan&&iso(fecha(6))<hoy();
+const alDia=()=>{dia=0;if(S.plan)for(let i=0;i<7;i++)if(iso(fecha(i))==hoy())dia=i};
+function sinClave(m){acc=null;REC=DEMO;carga();cat();alDia();fase=S.pro||finGratis()?"compra":!visto()&&!instalada()&&!S.gratis?"video":"app";demo=fase!="app";motivo=m||"";tab=S.plan?"menu":"casa";draw();scrollTo(0,0);toca()}
+function gratis(){visto(1);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}fase="app";demo=false;tab=S.plan?"menu":"casa";draw();scrollTo(0,0)}
+function pro(m){motivo=m||"";const v=$("#dlg");if(v.open)v.close();fase="compra";demo=true;draw();scrollTo(0,0)}
+document.addEventListener("ended",e=>{if(e.target.id=="vid"&&demo&&fase=="video"&&!$("#dlg").open){if(S.pro||S.gratis)pro();else gratis()}},true);
 const toca=()=>{const v=$("#vid");if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.muted=true;v.play().catch(()=>{})}};
 let sis=/iphone|ipad|ipod/i.test(navigator.userAgent)?"ios":"android",inst=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;const x=$("#ins");if(x)x.hidden=false});
@@ -236,16 +279,17 @@ function vInicio(){const wa=cfg("whatsapp").replace(/\D/g,""),pago=/^https:\/\//
  const msg=t=>"https://wa.me/"+wa+"?text="+encodeURIComponent(t);
  if(fase=="video")return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Tu menú de la semana, con lo que tienes en casa</h1>
  <video id="vid" controls playsinline muted preload="auto" poster="video.jpg" width="720" height="1280" aria-label="Video sin sonido de cómo se usa la aplicación"><source src="video.mp4" type="video/mp4"></video>
- <p class="m c">Mira cómo se usa. Al terminar verás cómo obtenerla.</p>
- ${B("quiero","Quiero mi acceso","","p w g")}${B("clave","Ya tengo mi clave","","w g")}`;
- return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Obtén tu acceso en 4 pasos</h1>
- ${B("clave","Ya tengo mi clave","","w g")}
+ <p class="m c">${S.pro||S.gratis?"Así se usa.":"Mira cómo se usa. Al terminar haces tu primer menú gratis."}</p>
+ ${S.pro||S.gratis?B("pro","Obtener la versión PRO","","p w g"):B("gratis","Hacer mi primer menú gratis","","p w g")}${B("clave","Ya tengo mi clave","","w g")}`;
+ return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Cooking Saludable <span class="pro">PRO</span></h1>${motivo?`<p class="c"><strong>${esc(motivo)}</strong></p>`:""}
+ <ul class="ben"><li>Un menú nuevo cada semana</li><li>Más de 80 platillos</li><li>Tus propias recetas</li></ul>
+ ${B("clave","Ya tengo mi clave","","w g")}${S.pro||!S.plan?"":B("volver","Regresar a mi menú gratis","","w g")}
  <section id="pasos">
- <div class="paso"><b>1</b><div><h3>Paga tu acceso</h3>${pr?`<p class="precio">${esc(pr)}</p>`:""}${pago?enlace(pago,"Pagar ahora","p"):wa?enlace(msg("Hola, quiero mi acceso a Cooking Saludable. ¿Cómo hago el pago?"),"Preguntar cómo pagar","p"):"<p>Pide los datos de pago a quien te compartió este enlace.</p>"}</div></div>
- <div class="paso"><b>2</b><div><h3>Recibe tu clave</h3>${wa?`<p>Manda tu comprobante y te enviamos tu clave personal.</p>${enlace(msg("Hola, ya pagué mi acceso a Cooking Saludable. Mi nombre es: "),"Mandar comprobante por WhatsApp","")}`:"<p>Manda tu comprobante a quien te compartió este enlace y te dará tu clave personal.</p>"}</div></div>
+ <div class="paso"><b>1</b><div><h3>Paga la versión PRO</h3>${pr?`<p class="precio">${esc(pr)}</p>`:""}${pago?enlace(pago,"Pagar ahora","p"):wa?enlace(msg("Hola, quiero la versión PRO de Cooking Saludable. ¿Cómo hago el pago?"),"Preguntar cómo pagar","p"):"<p>Pide los datos de pago a quien te compartió este enlace.</p>"}</div></div>
+ <div class="paso"><b>2</b><div><h3>Recibe tu clave</h3>${wa?`<p>Manda tu comprobante y te enviamos tu clave personal.</p>${enlace(msg("Hola, ya pagué la versión PRO de Cooking Saludable. Mi nombre es: "),"Mandar comprobante por WhatsApp","")}`:"<p>Manda tu comprobante a quien te compartió este enlace y te dará tu clave personal.</p>"}</div></div>
  <div class="paso"><b>3</b><div><h3>Instala la aplicación</h3>${app?"<p>Ya la tienes instalada.</p>":`<div id="ins" ${inst?"":"hidden"}>${B("instala","Instalar ahora","","p w")}</div><div class="r tabs">${B("sis","Android",`data-v="android" aria-pressed="${sis=="android"}"`)}${B("sis","iPhone",`data-v="ios" aria-pressed="${sis=="ios"}"`)}</div><div data-so="ios" ${sis=="ios"?"":"hidden"}><ol><li>Abre este enlace en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong>, el cuadro con una flecha hacia arriba.</li><li>Elige <strong>Agregar a inicio</strong> y toca <strong>Agregar</strong>.</li></ol></div><div data-so="android" ${sis=="ios"?"hidden":""}><ol><li>Abre este enlace en <strong>Chrome</strong>.</li><li>Toca los <strong>tres puntos</strong> de arriba.</li><li>Elige <strong>Agregar a pantalla principal</strong> o <strong>Instalar aplicación</strong>.</li></ol></div>`}</div></div>
  <div class="paso"><b>4</b><div><h3>Abre el ícono y escribe tu clave</h3><p>Entra desde el ícono nuevo de tu celular. Solo la escribes una vez.</p>${app?B("clave","Entrar con mi clave","","p w"):""}</div></div></section>
- <p class="m">Es una guía general de comidas, no una dieta médica. Si tienes alguna enfermedad, alergia grave o estás embarazada, consulta a tu médico.</p>${app?"":B("video","Ver el video otra vez","","w")}`}
+ <p class="m">Es una guía general de comidas, no una dieta médica. Si tienes alguna enfermedad, alergia grave o estás embarazada, consulta a tu médico.</p>${B("video","Ver el video otra vez","","w")}`}
 function draw(){const c=calc(),n=Object.keys(c.need).length+S.extra.length;
  document.querySelectorAll("nav button").forEach(b=>{b.dataset.tab==tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");if(b.dataset.tab=="compras")b.innerHTML=ICO.compras+"Compras"+(n?` <b>${n}</b>`:"")});
  const[t,s]={menu:["Mi menú",S.plan?`Del ${fecha(0).toLocaleDateString("es-MX",{day:"numeric",month:"long"})} al ${fecha(6).toLocaleDateString("es-MX",{day:"numeric",month:"long"})}`:"Hecho con lo que tienes en casa"],casa:["En casa","Lo que hay en tu cocina"],compras:["Compras","Lo que falta para tu menú"],ajustes:["Ajustes","Personas, gustos y respaldo"]}[tab];
@@ -261,7 +305,7 @@ function vMenu(c){
   h+=`<section class="meal ${m.e?"ok":""}">${hd}<h3>${esc(r.n)}</h3>${m.e?'<span class="st">✓ Ya lo preparaste</span>':iso(fecha(dia))<hoy()?'<span class="m">Día pasado, sin marcar</span>':f.length?`<div class="st f">Falta comprar ${f.length==1?esc(I[f[0]].n.toLowerCase()):f.length+" ingredientes"}</div>`:'<span class="st">✓ Tienes todo</span>'}
   <details class="rec"><summary>Ver receta (${r.m} min)</summary><p class="m" style="margin:4px 0">Cantidad total para ${pers().length>1?pers().length+" personas":"1 persona"}</p><ul>${r.g.map(([i,q])=>`<li>${esc(I[i].n)}: ${casera(i,tot(i,q))}${(f.includes(i)&&!m.e)?' <span class="fa">falta</span>':""}</li>`).join("")}${r.sp.length?`<li>Sazón: ${esc(r.sp.map(i=>I[i].n.toLowerCase()).join(", "))}</li>`:""}</ul><ol>${r.h.split(/(?<=[.])\s+(?=[A-ZÁÉÍÓÚÑ¿])/).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="m">${/^https:\/\//.test(r.f)?`Adaptada con ayuda de <a href="${esc(r.f)}" target="_blank" rel="noopener noreferrer">esta receta</a>. `:""}<a href="https://www.google.com/search?q=${encodeURIComponent("receta fácil "+r.n)}" target="_blank" rel="noopener noreferrer">Buscar más recetas en internet</a>. Ojo: revisa que no lleven algo a lo que alguien es alérgico.</p>${S.gente.length>1?`<p style="margin-bottom:0"><strong>Cuánto servir a cada quien</strong></p><ul>${S.gente.map(p=>`<li>${quien(p)}: ${r.g.filter(g=>I[g[0]].id!="aceite").slice(0,4).map(([i,q])=>esc(I[i].n.toLowerCase())+": "+casera(i,una(i,q,p))).join(", ")}</li>`).join("")}</ul>`:""}</details>
   <div class="r">${m.e?B("deshacer","Deshacer",v):B("comi","Ya lo preparé",v,"p")+B("cambiar","Cambiar",v)}</div></section>`});
- return h+B("nuevo","Hacer otro menú","","w")+'<p class="m">Al marcar «Ya lo preparé», se descuenta de lo que tienes en casa. </p><p class="m"><strong>Medidas:</strong> una palma es del tamaño de tu mano sin los dedos y gruesa como un dedo. Una taza es de las de cocina. Un puñito es lo que cabe en tu mano cerrada.</p><p class="m"><strong>Para ahorrar tiempo:</strong> cuece pollo, arroz, papa y zanahoria el domingo y el miércoles, y guárdalos en el refrigerador.</p>'}
+ return h+(acc?"":`<div class="box demo"><p><strong>Este es tu menú gratis.</strong> Con la versión PRO haces uno nuevo cada semana.</p>${B("pro","Obtener la versión PRO","","p w")}</div>`)+B("nuevo","Hacer otro menú","","w")+'<p class="m">Al marcar «Ya lo preparé», se descuenta de lo que tienes en casa. </p><p class="m"><strong>Medidas:</strong> una palma es del tamaño de tu mano sin los dedos y gruesa como un dedo. Una taza es de las de cocina. Un puñito es lo que cabe en tu mano cerrada.</p><p class="m"><strong>Para ahorrar tiempo:</strong> cuece pollo, arroz, papa y zanahoria el domingo y el miércoles, y guárdalos en el refrigerador.</p>'}
 const fila=x=>{const q=S.casa[x.id]||0,on=q>0;return`<div class="it tg" id="f-${x.id}"><label class="ck"><input type="checkbox" data-t="${x.id}" ${on?"checked":""}><span>${esc(x.n)}</span></label>${on&&x.u!="sí"?`<input type="number" inputmode="decimal" min="0" step="any" value="${suf(q)?"":r2(q/med(x.id,1)[2])}" placeholder="opcional" data-q="${x.id}" aria-label="Cantidad de ${esc(x.n)}, opcional"><span class="u">${med(x.id,1)[1]}</span>`:""}</div>`};
 const cajaGente=()=>`<div class="box"><p><strong>${S.gente.length?"El menú es para "+(S.gente.length>1?S.gente.length+" personas":"1 persona"):"¿Para quiénes es el menú?"}</strong></p>${S.gente.length?`<ul>${S.gente.map(p=>`<li>${quien(p)}: ${esc(alerg(p))}</li>`).join("")}</ul>`:"<p>Con la edad y el sexo calculo las cantidades, y con sus alergias escojo los platillos.</p>"}${B("gente",S.gente.length?"Cambiar personas o alergias":"Agregar personas","","w")}</div>`;
 const titulo=ct=>{const n=Object.values(I).filter(x=>x.c==ct&&S.casa[x.id]>0).length;return`<span><i aria-hidden="true">${EMO[CATS.indexOf(ct)]}</i>${ct}</span><b>${n?`<span aria-label="${n} marcados">${n} ✓</span>`:""}</b>`};
@@ -286,7 +330,7 @@ function vAjustes(){
  <details><summary>Ver alimentos (${Object.values(S.evita).filter(Boolean).length} marcados)</summary>${Object.values(I).map(x=>`<label class="it" style="margin:0;font-weight:400"><input type="checkbox" data-ev="${x.id}" ${S.evita[x.id]?"checked":""}><span class="n">${esc(x.n)}</span></label>`).join("")}</details>
  <h2>Mis recetas</h2>${S.rec.map(x=>`<div class="it"><span class="n">${esc(x.n)}</span>${B("brec","Borrar",`data-v="${x.id}"`)}</div>`).join("")}<p></p>${B("nrec","Agregar una receta mía","","w")}
  <h2>Respaldo</h2><p class="m">Todo se guarda solo en este celular. Descarga un respaldo antes de cambiar de teléfono o borrar los datos del navegador.</p><div class="r">${B("exp","Descargar")}${B("imp","Recuperar")}</div><input type="file" id="arch" accept=".json,application/json" hidden>
- <h2>Mi acceso</h2><p>${esc(acc.nombre||"")}${acc.vence?`, vigente hasta el ${esc(acc.vence.split("-").reverse().join("/"))}`:""}</p>${B("salir","Cerrar acceso en este celular","","w")}
+ ${acc?`<h2>Mi acceso</h2><p>${esc(acc.nombre||"")}${acc.vence?`, vigente hasta el ${esc(acc.vence.split("-").reverse().join("/"))}`:""}</p>${B("salir","Cerrar acceso en este celular","","w")}`:`<h2>Versión gratis</h2><p>Incluye un menú de 7 días.</p><div class="r">${B("pro","Obtener PRO","","p")}${B("clave","Ya tengo mi clave")}</div>`}
  <h2>Cuida tu salud</h2><p>Es una guía general, no una dieta médica. Las porciones son estimaciones por edad y sexo. Si tienes alguna enfermedad, embarazo o lactancia, consulta a tu médico. Los menores no deben hacer dieta para bajar de peso; si se quedan con hambre, sírveles más.</p><p>Revisa siempre las etiquetas por si contienen algo a lo que alguien es alérgico.</p><p class="warn">Llama al 911 si alguien tiene dificultad para respirar, hinchazón de lengua o garganta, o se desmaya.</p>`}
 // Lee texto como "medio kilo de papa, 3 aguacates"
 function leer(txt){const ok=[],no=[];
@@ -316,7 +360,7 @@ const suma=(i,q)=>{if(q>0)S.casa[i]=I[i]&&I[i].u=="sí"?1:q>=MUCHO||suf(S.casa[i
 let destino="menu",gt=[],luego=false;
 function leeG(){gt=gt.map((p,i)=>({n:$("#gn"+i).value.trim(),s:$("#gs"+i).value,e:$("#ge"+i).value===""?null:Math.floor(+$("#ge"+i).value),o:$("#go"+i).value,al:$("#ga"+i).value=="no"?[]:p.al,sa:$("#ga"+i).value}))}
 function dGente(){abre(`<h2>¿Para quiénes es el menú?</h2><p class="m">Marca las alergias de cada quien: esos alimentos no saldrán en el menú. Revisa también las etiquetas.</p>${gt.map((p,i)=>`<fieldset class="pe"><legend>Persona ${i+1}</legend><label for="gn${i}">Nombre o apodo (opcional)</label><input id="gn${i}" value="${esc(p.n||"")}" autocomplete="off"><div class="r"><div><label for="gs${i}">Sexo</label><select id="gs${i}"><option value="f" ${p.s=="f"?"selected":""}>Mujer</option><option value="m" ${p.s=="m"?"selected":""}>Hombre</option></select></div><div><label for="ge${i}">Edad en años</label><input id="ge${i}" type="number" inputmode="numeric" min="2" max="110" value="${p.e??""}"></div></div><label for="go${i}">Objetivo (solo adultos)</label><select id="go${i}"><option value="mant" ${p.o!="baja"?"selected":""}>Mantener su peso</option><option value="baja" ${p.o=="baja"?"selected":""}>Bajar de peso poco a poco</option></select><label for="ga${i}">¿Tiene alergias o algo que no come?</label><select id="ga${i}" data-ga="${i}"><option value="">Elige una respuesta</option><option value="no" ${p.sa=="no"?"selected":""}>No</option><option value="si" ${p.sa=="si"?"selected":""}>Sí</option></select><div id="gx${i}" ${p.sa=="si"?"":"hidden"}><p class="m" style="margin:8px 0 0">Marca todo lo que no puede comer.</p>${GR.map((g,j)=>`<label class="ck"><input type="checkbox" data-gg="${i}:${j}" ${g[1].every(x=>(p.al||[]).includes(x))?"checked":""}><span>${g[0]}</span></label>`).join("")}<details><summary>Ver todos los alimentos</summary>${Object.values(I).filter(x=>x.id!="sal").map(x=>`<label class="ck"><input type="checkbox" data-gi="${i}:${x.id}" ${(p.al||[]).includes(x.id)?"checked":""}><span>${esc(x.n)}</span></label>`).join("")}</details><p class="m">Cacahuate, mariscos, soya y ajonjolí no se usan en ninguna receta de la aplicación, pero revisa las etiquetas.</p></div>${gt.length>1?`<p style="margin:10px 0 0">${B("gq","Quitar",`data-v="${i}"`)}</p>`:""}</fieldset>`).join("")}${B("gm","Agregar otra persona","","w")}<p class="warn" id="gerr" role="alert"></p><div class="r">${B("cerrar","Cancelar")}${B("gok","Guardar","","p")}</div>`)}
-function dNuevo(v){destino=v=="compras"?v:"menu";if(!S.gente.length||S.gente.some(p=>!p.al)){A.gente();luego=true;return}const h=new Date(),m=new Date(h);m.setDate(h.getDate()+1);
+function dNuevo(v){if(!acc&&usoGratis()){pro("Ya hiciste tu menú gratis. Para seguir preparando menús, obtén la versión PRO.");return}destino=v=="compras"?v:"menu";if(!S.gente.length||S.gente.some(p=>!p.al)){A.gente();luego=true;return}const h=new Date(),m=new Date(h);m.setDate(h.getDate()+1);
  abre(`<h2>Hacer mi menú</h2><label for="ini">Empieza el</label><input type="date" id="ini" value="${iso(m)}"><p></p>${B("gen","Usar lo de casa y completar con compras<small>Menú de 7 días completo, con su lista del súper</small>",'data-v="compra"',"op")}${B("gen","Solo con lo que tengo en casa<small>Si algo no alcanza, ese tiempo queda vacío</small>",'data-v="casa"',"op")}${S.plan?'<p class="m">Reemplaza el menú actual. Lo que tienes en casa no cambia.</p>':""}${B("cerrar","Cancelar","","w")}`)}
 function dRec(){const o=Object.values(I).filter(x=>x.u!="sí").map(x=>`<option value="${x.id}" ${ev(x.id)?"disabled":""}>${esc(x.n)} (${med(x.id,0)[1]})</option>`).join("");
  abre(`<h2>Receta mía</h2><label for="rn">Nombre</label><input id="rn"><label for="rt">¿Para cuándo es?</label><select id="rt"><option value="d">Desayuno</option><option value="s">Colación</option><option value="c">Comida</option><option value="n">Cena</option></select><label for="rm">Minutos</label><input id="rm" type="number" inputmode="numeric" min="1" value="15"><label class="it"><input type="checkbox" id="rl" checked><span class="n">Se puede llevar al trabajo</span></label><label>Ingredientes por persona</label>${[0,1,2,3,4,5].map(i=>`<div class="r" style="margin-bottom:6px"><select id="ri${i}" style="flex:2" aria-label="Ingrediente ${i+1}"><option value="">Elige</option>${o}</select><input id="rq${i}" type="number" inputmode="decimal" min="0" step="any" aria-label="Cantidad ${i+1}"></div>`).join("")}<label for="rh">Preparación</label><textarea id="rh" rows="3"></textarea><p class="warn" id="re"></p><div class="r">${B("cerrar","Cancelar")}${B("grec","Guardar receta","","p")}</div>`)}
@@ -326,27 +370,27 @@ const hayServ=()=>typeof window.SERVIDOR=="string"&&/^https:\/\/script\.google\.
 async function pide(d){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const r=await fetch(window.SERVIDOR.trim(),{method:"POST",body:JSON.stringify(d),signal:c.signal,credentials:"omit"});return await r.json()}finally{clearTimeout(t)}}
 function guardaAcc(){try{localStorage.setItem(ACC,JSON.stringify(acc))}catch(e){}}
 function recibe(r,ficha){acc={ficha,rec:r.rec,prueba:r.prueba,nombre:r.nombre,vence:r.vence,visto:Date.now()};guardaAcc()}
-function cierraAcc(m){acc=null;try{localStorage.removeItem(ACC)}catch(e){}demo=true;REC=DEMO;ejemplo();cat();tab="menu";if($("#dlg").open)cierra();draw();scrollTo(0,0);if(m)toast(m)}
+function cierraAcc(m){acc=null;try{localStorage.removeItem(ACC)}catch(e){}if($("#dlg").open)cierra();sinClave();if(m)toast(m)}
 async function revisa(){if(!acc||!hayServ())return;const f=acc.ficha;let r;try{r=await pide({a:"revisar",ficha:f})}catch(e){return}
  if(!acc||acc.ficha!==f)return;
  if(r.ok)recibe(r,f);else if(["baja","vencida","sesion"].includes(r.e))cierraAcc(MSG[r.e])}
 const MSG={clave:"Esa clave no es correcta. Revísala o pide otra.",baja:"Tu acceso está dado de baja. Habla con quien te compartió la aplicación.",vencida:"Tu acceso ya venció. Pide que te lo renueven.",sesion:"Tu acceso en este celular se cerró. Entra otra vez con tu clave.",limite:"Esta clave ya se usa en el máximo de celulares. Pide que te liberen uno.",ocupado:"El servidor está ocupado. Intenta de nuevo en un momento."};
 function ejemplo(){S=nueva();dia=0}
-function abreTodo(){demo=false;REC=acc.rec;PRUEBA=acc.prueba;carga();save();cat();dia=0;if(S.plan)for(let i=0;i<7;i++)if(iso(fecha(i))==hoy())dia=i}
-const LIBRE=["video","cerrar","clave","entra","quiero","sis","instala"];
+function abreTodo(){demo=false;REC=acc.rec;PRUEBA=acc.prueba;carga();S.pro=1;save();cat();alDia()}
+const LIBRE=["video","gratis","volver","pro","cerrar","clave","entra","sis","instala"];
 const campo=(id,l,ac)=>`<label for="${id}">${l}</label><input id="${id}" type="password" autocomplete="${ac}" autocapitalize="none" spellcheck="false">`;
 const A={
  clave(){abre(hayServ()?`<h2>Entrar</h2>${campo("pw","Tu clave","off")}<label class="it"><input type="checkbox" data-ver><span class="n" style="font-weight:400">Mostrar clave</span></label><p class="warn" id="pe" role="alert"></p><div class="r">${B("cerrar","Regresar")}${B("entra","Entrar","","p")}</div><p class="m">Es personal. ¿No la tienes? Pídesela a quien te compartió la aplicación.</p>`:`<h2>Falta conectar el servidor</h2><p>La dueña de la aplicación debe escribir la dirección del servidor en config.js.</p>${B("cerrar","Regresar","","w")}`);const p=$("#pw");if(p)p.focus()},
  async entra(v,b){const p=$("#pw").value.trim(),err=t=>{const e=$("#pe");if(e)e.textContent=t};if(!p){err("Escribe tu clave.");return}b.disabled=true;b.textContent="Revisando";err("");
   try{const r=await pide({a:"entrar",clave:p});if(r.ok){recibe(r,r.ficha);abreTodo();if($("#dlg").open)cierra();tab=S.plan?"menu":"casa";draw();scrollTo(0,0);return}err(MSG[r.e]||"No se pudo entrar. Intenta de nuevo.")}
   catch(e){err("No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.")}b.disabled=false;b.textContent="Entrar"},
- quiero:aCompra,
+ gratis,volver(){motivo="";gratis()},pro:()=>pro(),
  sis(v){sis=v;document.querySelectorAll("[data-so]").forEach(x=>x.hidden=x.dataset.so!=v);document.querySelectorAll("[data-a=sis]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==v))},
  video(){fase="video";draw();scrollTo(0,0);toca()},
  async instala(){if(!inst)return;const p=inst;inst=null;p.prompt();try{await p.userChoice}catch(e){}const x=$("#ins");if(x)x.hidden=true},
  salir(){if(!confirm("¿Cerrar el acceso en este celular? Tus datos no se borran, pero necesitarás tu clave."))return;const f=acc&&acc.ficha;cierraAcc();if(f)pide({a:"salir",ficha:f}).catch(()=>{})},
  ir:v=>{tab=v;draw();scrollTo(0,0)},dia:v=>{dia=+v;draw()},cerrar:cierra,nuevo:dNuevo,
- gen(v){const s=$("#ini").value;if(!s){toast("Elige la fecha");return}generar(v,s);cierra();tab=v=="casa"?"menu":destino;draw();scrollTo(0,0);
+ gen(v){const s=$("#ini").value;if(!s){toast("Elige la fecha");return}if(!acc&&usoGratis()){pro();return}generar(v,s);if(!acc){S.gratis=1;save()}cierra();tab=v=="casa"?"menu":destino;draw();scrollTo(0,0);
   const n=S.plan.days.flat().filter(x=>!x).length;toast(n?`Quedaron ${n} tiempos sin platillo porque no alcanza.`:"Tu menú está listo.")},
  comi(k){const m=S.plan.days[dia][k],e={};R[m.r].g.forEach(([i,q])=>{const x=Math.min(S.casa[i]||0,tot(i,q));if(x){e[i]=x;S.casa[i]=suf(S.casa[i])?MUCHO:r2(S.casa[i]-x);if(!S.casa[i])delete S.casa[i]}});m.e=e;const q=Object.keys(e).some(i=>I[i].u!="sí"&&S.casa[i]!==MUCHO);if(!S.vistoP||q&&S.vistoP<2){S.vistoP=q?2:1;toast(q?"Listo. Lo desconté de lo que tienes en casa.":"Listo, quedó marcado. Si escribes cantidades en «En casa», también las descuento.")}save();draw()},
  deshacer(k){const m=S.plan.days[dia][k];Object.entries(m.e).forEach(([i,q])=>suma(i,q));m.e=null;save();draw()},
@@ -365,7 +409,7 @@ const A={
  copiar(){const c=calc(),t=Object.keys(c.need).map(i=>"- "+I[i].n+(I[i].u=="sí"?"":": ")+comp(i,c.need[i]).t).concat(S.extra.map(x=>"- "+x)).join("\n");
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Lista copiada.")).catch(()=>abre(`<h2>Lista de compras</h2><textarea rows="12">${esc(t)}</textarea><p></p>${B("cerrar","Cerrar","","w")}`))},
  xa(){const v=$("#ex").value.trim();if(!v)return;S.extra.push(v);save();draw();if(malo(v))toast("Ojo: alguien en casa no puede comerlo.")},
- xq(i){S.extra.splice(+i,1);save();draw()}, nrec:dRec,
+ xq(i){S.extra.splice(+i,1);save();draw()}, nrec:()=>acc?dRec():pro("Agregar tus propias recetas es parte de la versión PRO."),
  gente(){luego=false;gt=S.gente.length?S.gente.map(p=>({...p,al:p.al&&[...p.al],sa:p.al?(p.al.length?"si":"no"):""})):[{s:"f",e:null,o:"mant",sa:""}];dGente()},
  gm(){leeG();gt.push({s:"f",e:null,o:"mant",sa:""});dGente();$("#gn"+(gt.length-1)).focus()},
  gq(i){leeG();gt.splice(+i,1);dGente()},
@@ -394,11 +438,11 @@ document.addEventListener("change",e=>{const t=e.target;
  else if(t.id=="sop"){S.sopas=t.checked;limpiaPlan();save();toast(t.checked?"Las sopas saldrán en tu próximo menú.":"Quité esas sopas de tu menú.")}
  else if(t.dataset.q){const i=t.dataset.q,q=+t.value;if(t.value.trim()==="")S.casa[i]=MUCHO;else if(q>0)S.casa[i]=r2(q*med(i,1)[2]);else delete S.casa[i];save();if(!S.casa[i])$("#f-"+i).outerHTML=fila(I[i]);pinta(i)}
  else if(t.dataset.ev){S.evita[t.dataset.ev]=t.checked;const n=limpiaPlan();save();if(n)toast("Cambié "+n+" platillos de tu menú.")}
- else if(t.id=="arch"&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d||typeof d.casa!="object"||!Array.isArray(d.rec)||!Array.isArray(d.ing))throw 0;if(!confirm("¿Reemplazar lo que hay en este celular con el respaldo?"))return;S=migra(d);cat();dia=0;save();draw();toast("Respaldo recuperado.")}).catch(()=>toast("Ese archivo no es un respaldo de esta aplicación."))});
+ else if(t.id=="arch"&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d||typeof d.casa!="object"||!Array.isArray(d.rec)||!Array.isArray(d.ing))throw 0;if(!confirm("¿Reemplazar lo que hay en este celular con el respaldo?"))return;{const g=S.gratis,p=S.pro;S=migra(d);if(!acc){if(g)S.gratis=1;if(p)S.pro=1}}cat();dia=0;save();draw();toast("Respaldo recuperado.")}).catch(()=>toast("Ese archivo no es un respaldo de esta aplicación."))});
 try{acc=JSON.parse(localStorage.getItem(ACC))}catch(e){}
 (async()=>{const viejo=()=>acc&&(Date.now()-acc.visto>DIAS*864e5||acc.visto>Date.now()+864e5||acc.vence&&acc.vence<hoy());
- if(!acc||!acc.ficha||typeof acc.rec!="string"){acc=null;ejemplo();cat();draw();toca();return}
- if(viejo()){ejemplo();cat();draw();await revisa();if(!acc)return;if(viejo()){toast("Conéctate a internet para renovar tu acceso.");return}abreTodo();draw();return}
+ if(!acc||!acc.ficha||typeof acc.rec!="string"){sinClave();return}
+ if(viejo()){fase="compra";demo=true;carga();S.pro=1;REC=DEMO;cat();draw();await revisa();if(!acc)return;if(viejo()){toast("Conéctate a internet para renovar tu acceso.");return}abreTodo();draw();return}
  abreTodo();draw();revisa()})();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
