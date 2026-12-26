@@ -223,26 +223,33 @@ const B=(a,t,x="",c="")=>`<button class="${c}" data-a="${a}" ${x}>${t}</button>`
 const ICO={"menu": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14v17H5zM9 2v4M15 2v4M5 10h14M9 14h6M9 17h4\"/></svg>", "casa": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6\"/></svg>", "compras": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h3l2.5 11h9L20 7H7M10 20h.01M17 20h.01\"/></svg>", "ajustes": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8a4 4 0 1 0 0 .01M4 21c0-4 4-6 8-6s8 2 8 6\"/></svg>"};
 const EMO=["🍗","🧀","🥕","🍎","🫘","🥫","🌽","🥜","🌿"],EMS=["🌅","🍐","🍲","🥒","🌙"];
 const cfg=k=>String((window.DATOS||{})[k]||"").trim();
+const instalada=()=>matchMedia("(display-mode: standalone)").matches||!!navigator.standalone;
+const visto=v=>{try{if(v)localStorage.setItem("mi-menu-video","1");return!!localStorage.getItem("mi-menu-video")}catch(e){return false}};
+let fase=instalada()||visto()?"compra":"video";
+function aCompra(){visto(1);fase="compra";try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(demo){draw();scrollTo(0,0)}}
+document.addEventListener("ended",e=>{if(e.target.id=="vid"&&demo&&fase=="video"&&!$("#dlg").open)aCompra()},true);
+const toca=()=>{const v=$("#vid");if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.muted=true;v.play().catch(()=>{})}};
 let sis=/iphone|ipad|ipod/i.test(navigator.userAgent)?"ios":"android",inst=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;if(demo)draw()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;const x=$("#ins");if(x)x.hidden=false});
 const enlace=(u,t,c)=>`<a class="btn ${c||""}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
-function vInicio(){const wa=cfg("whatsapp").replace(/\D/g,""),pago=/^https:\/\//.test(cfg("pago"))?cfg("pago"):"",pr=cfg("precio"),app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function vInicio(){const wa=cfg("whatsapp").replace(/\D/g,""),pago=/^https:\/\//.test(cfg("pago"))?cfg("pago"):"",pr=cfg("precio"),app=instalada();
  const msg=t=>"https://wa.me/"+wa+"?text="+encodeURIComponent(t);
- return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Tu menú de la semana, con lo que tienes en casa</h1>
- ${app?B("clave","Entrar con mi clave","","p w g"):""}
- <video id="vid" controls playsinline muted preload="metadata" poster="video.jpg" width="720" height="1280" aria-label="Video sin sonido de cómo se usa la aplicación"><source src="video.mp4" type="video/mp4"></video>
- <p class="m c">Video de menos de un minuto, sin sonido</p>
- ${B("quiero","Quiero mi acceso","","p w g")}${app?"":B("clave","Ya tengo mi clave","","w g")}
- <section id="pasos"><h2>Cómo empezar</h2>
+ if(fase=="video")return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Tu menú de la semana, con lo que tienes en casa</h1>
+ <video id="vid" controls playsinline muted preload="auto" poster="video.jpg" width="720" height="1280" aria-label="Video sin sonido de cómo se usa la aplicación"><source src="video.mp4" type="video/mp4"></video>
+ <p class="m c">Mira cómo se usa. Al terminar verás cómo obtenerla.</p>
+ ${B("quiero","Quiero mi acceso","","p w g")}${B("clave","Ya tengo mi clave","","w g")}`;
+ return`<img class="logo" src="logo.webp" alt="Cooking Saludable"><h1 class="lema">Obtén tu acceso en 4 pasos</h1>
+ ${B("clave","Ya tengo mi clave","","w g")}
+ <section id="pasos">
  <div class="paso"><b>1</b><div><h3>Paga tu acceso</h3>${pr?`<p class="precio">${esc(pr)}</p>`:""}${pago?enlace(pago,"Pagar ahora","p"):wa?enlace(msg("Hola, quiero mi acceso a Cooking Saludable. ¿Cómo hago el pago?"),"Preguntar cómo pagar","p"):"<p>Pide los datos de pago a quien te compartió este enlace.</p>"}</div></div>
  <div class="paso"><b>2</b><div><h3>Recibe tu clave</h3>${wa?`<p>Manda tu comprobante y te enviamos tu clave personal.</p>${enlace(msg("Hola, ya pagué mi acceso a Cooking Saludable. Mi nombre es: "),"Mandar comprobante por WhatsApp","")}`:"<p>Manda tu comprobante a quien te compartió este enlace y te dará tu clave personal.</p>"}</div></div>
- <div class="paso"><b>3</b><div><h3>Instala la aplicación</h3>${app?"<p>Ya la tienes instalada.</p>":`${inst?B("instala","Instalar ahora","","p w"):""}<div class="r tabs">${B("sis","Android",`data-v="android" aria-pressed="${sis=="android"}"`)}${B("sis","iPhone",`data-v="ios" aria-pressed="${sis=="ios"}"`)}</div>${sis=="ios"?"<ol><li>Abre este enlace en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong>, el cuadro con una flecha hacia arriba.</li><li>Elige <strong>Agregar a inicio</strong> y toca <strong>Agregar</strong>.</li></ol>":"<ol><li>Abre este enlace en <strong>Chrome</strong>.</li><li>Toca los <strong>tres puntos</strong> de arriba.</li><li>Elige <strong>Agregar a pantalla principal</strong> o <strong>Instalar aplicación</strong>.</li></ol>"}`}</div></div>
+ <div class="paso"><b>3</b><div><h3>Instala la aplicación</h3>${app?"<p>Ya la tienes instalada.</p>":`<div id="ins" ${inst?"":"hidden"}>${B("instala","Instalar ahora","","p w")}</div><div class="r tabs">${B("sis","Android",`data-v="android" aria-pressed="${sis=="android"}"`)}${B("sis","iPhone",`data-v="ios" aria-pressed="${sis=="ios"}"`)}</div><div data-so="ios" ${sis=="ios"?"":"hidden"}><ol><li>Abre este enlace en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong>, el cuadro con una flecha hacia arriba.</li><li>Elige <strong>Agregar a inicio</strong> y toca <strong>Agregar</strong>.</li></ol></div><div data-so="android" ${sis=="ios"?"hidden":""}><ol><li>Abre este enlace en <strong>Chrome</strong>.</li><li>Toca los <strong>tres puntos</strong> de arriba.</li><li>Elige <strong>Agregar a pantalla principal</strong> o <strong>Instalar aplicación</strong>.</li></ol></div>`}</div></div>
  <div class="paso"><b>4</b><div><h3>Abre el ícono y escribe tu clave</h3><p>Entra desde el ícono nuevo de tu celular. Solo la escribes una vez.</p>${app?B("clave","Entrar con mi clave","","p w"):""}</div></div></section>
- <p class="m">Es una guía general de comidas, no una dieta médica. Si tienes alguna enfermedad, alergia grave o estás embarazada, consulta a tu médico.</p>`}
+ <p class="m">Es una guía general de comidas, no una dieta médica. Si tienes alguna enfermedad, alergia grave o estás embarazada, consulta a tu médico.</p>${app?"":B("video","Ver el video otra vez","","w")}`}
 function draw(){const c=calc(),n=Object.keys(c.need).length+S.extra.length;
  document.querySelectorAll("nav button").forEach(b=>{b.dataset.tab==tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");if(b.dataset.tab=="compras")b.innerHTML=ICO.compras+"Compras"+(n?` <b>${n}</b>`:"")});
  const[t,s]={menu:["Mi menú",S.plan?`Del ${fecha(0).toLocaleDateString("es-MX",{day:"numeric",month:"long"})} al ${fecha(6).toLocaleDateString("es-MX",{day:"numeric",month:"long"})}`:"Hecho con lo que tienes en casa"],casa:["En casa","Lo que hay en tu cocina"],compras:["Compras","Lo que falta para tu menú"],ajustes:["Ajustes","Personas, gustos y respaldo"]}[tab];
- document.body.classList.toggle("ini",demo);$("header").hidden=$("nav").hidden=demo;if(demo){$("#app").innerHTML=vInicio();return}
+ const ini=demo;document.body.classList.toggle("ini",ini);$("header").hidden=$("nav").hidden=ini;if(ini){$("#app").innerHTML=vInicio();return}
  $("#ti").textContent=t;$("#su").textContent=s;$("#app").innerHTML=({menu:vMenu,casa:vCasa,compras:vCompras,ajustes:vAjustes}[tab](c))}
 function vMenu(c){
  if(!S.plan)return`<div class="box"><p><strong>Primero anota lo que tienes en casa.</strong> Marca todo; yo escojo lo que combina y te armo desayuno, colaciones, comida y cena para 7 días.</p>${B("ir","Anotar lo que tengo",'data-v="casa"',"p w")}</div>${B("nuevo","Hacer mi menú","","w")}`;
@@ -326,16 +333,17 @@ async function revisa(){if(!acc||!hayServ())return;const f=acc.ficha;let r;try{r
 const MSG={clave:"Esa clave no es correcta. Revísala o pide otra.",baja:"Tu acceso está dado de baja. Habla con quien te compartió la aplicación.",vencida:"Tu acceso ya venció. Pide que te lo renueven.",sesion:"Tu acceso en este celular se cerró. Entra otra vez con tu clave.",limite:"Esta clave ya se usa en el máximo de celulares. Pide que te liberen uno.",ocupado:"El servidor está ocupado. Intenta de nuevo en un momento."};
 function ejemplo(){S=nueva();dia=0}
 function abreTodo(){demo=false;REC=acc.rec;PRUEBA=acc.prueba;carga();save();cat();dia=0;if(S.plan)for(let i=0;i<7;i++)if(iso(fecha(i))==hoy())dia=i}
-const LIBRE=["cerrar","clave","entra","quiero","sis","instala"];
+const LIBRE=["video","cerrar","clave","entra","quiero","sis","instala"];
 const campo=(id,l,ac)=>`<label for="${id}">${l}</label><input id="${id}" type="password" autocomplete="${ac}" autocapitalize="none" spellcheck="false">`;
 const A={
  clave(){abre(hayServ()?`<h2>Entrar</h2>${campo("pw","Tu clave","off")}<label class="it"><input type="checkbox" data-ver><span class="n" style="font-weight:400">Mostrar clave</span></label><p class="warn" id="pe" role="alert"></p><div class="r">${B("cerrar","Regresar")}${B("entra","Entrar","","p")}</div><p class="m">Es personal. ¿No la tienes? Pídesela a quien te compartió la aplicación.</p>`:`<h2>Falta conectar el servidor</h2><p>La dueña de la aplicación debe escribir la dirección del servidor en config.js.</p>${B("cerrar","Regresar","","w")}`);const p=$("#pw");if(p)p.focus()},
  async entra(v,b){const p=$("#pw").value.trim(),err=t=>{const e=$("#pe");if(e)e.textContent=t};if(!p){err("Escribe tu clave.");return}b.disabled=true;b.textContent="Revisando";err("");
   try{const r=await pide({a:"entrar",clave:p});if(r.ok){recibe(r,r.ficha);abreTodo();if($("#dlg").open)cierra();tab=S.plan?"menu":"casa";draw();scrollTo(0,0);return}err(MSG[r.e]||"No se pudo entrar. Intenta de nuevo.")}
   catch(e){err("No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.")}b.disabled=false;b.textContent="Entrar"},
- quiero(){const v=$("#vid");if(v)v.pause();$("#pasos").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},
- sis(v){sis=v;const y=scrollY;draw();scrollTo(0,y);$(`[data-a=sis][data-v=${v}]`).focus({preventScroll:true})},
- async instala(){if(!inst)return;const p=inst;inst=null;p.prompt();try{await p.userChoice}catch(e){}draw()},
+ quiero:aCompra,
+ sis(v){sis=v;document.querySelectorAll("[data-so]").forEach(x=>x.hidden=x.dataset.so!=v);document.querySelectorAll("[data-a=sis]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==v))},
+ video(){fase="video";draw();scrollTo(0,0);toca()},
+ async instala(){if(!inst)return;const p=inst;inst=null;p.prompt();try{await p.userChoice}catch(e){}const x=$("#ins");if(x)x.hidden=true},
  salir(){if(!confirm("¿Cerrar el acceso en este celular? Tus datos no se borran, pero necesitarás tu clave."))return;const f=acc&&acc.ficha;cierraAcc();if(f)pide({a:"salir",ficha:f}).catch(()=>{})},
  ir:v=>{tab=v;draw();scrollTo(0,0)},dia:v=>{dia=+v;draw()},cerrar:cierra,nuevo:dNuevo,
  gen(v){const s=$("#ini").value;if(!s){toast("Elige la fecha");return}generar(v,s);cierra();tab=v=="casa"?"menu":destino;draw();scrollTo(0,0);
@@ -389,7 +397,7 @@ document.addEventListener("change",e=>{const t=e.target;
  else if(t.id=="arch"&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d||typeof d.casa!="object"||!Array.isArray(d.rec)||!Array.isArray(d.ing))throw 0;if(!confirm("¿Reemplazar lo que hay en este celular con el respaldo?"))return;S=migra(d);cat();dia=0;save();draw();toast("Respaldo recuperado.")}).catch(()=>toast("Ese archivo no es un respaldo de esta aplicación."))});
 try{acc=JSON.parse(localStorage.getItem(ACC))}catch(e){}
 (async()=>{const viejo=()=>acc&&(Date.now()-acc.visto>DIAS*864e5||acc.visto>Date.now()+864e5||acc.vence&&acc.vence<hoy());
- if(!acc||!acc.ficha||typeof acc.rec!="string"){acc=null;ejemplo();cat();draw();return}
+ if(!acc||!acc.ficha||typeof acc.rec!="string"){acc=null;ejemplo();cat();draw();toca();return}
  if(viejo()){ejemplo();cat();draw();await revisa();if(!acc)return;if(viejo()){toast("Conéctate a internet para renovar tu acceso.");return}abreTodo();draw();return}
  abreTodo();draw();revisa()})();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
