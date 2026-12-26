@@ -53,6 +53,7 @@ button.g{min-height:58px;font-size:19px;margin-bottom:10px}.btn{display:block;te
 #pasos{scroll-margin-top:12px;padding-top:8px}#pasos h2{font-size:24px;color:var(--v)}.paso{display:flex;gap:14px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:12px}.paso>b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-size:20px}.paso>div{flex:1;min-width:0}.paso h3{margin:5px 0 8px;font-size:19px}.paso p{margin:0 0 10px}.precio{font-size:24px;font-weight:800;color:var(--v)}.tabs{margin:8px 0}.tabs button[aria-pressed=true]{background:var(--cl);border-color:var(--v2);color:var(--v)}
 .tg input::placeholder{font-size:14px}.tg input::-webkit-inner-spin-button{display:none}
 .pro{background:var(--cal);color:#241300;border-radius:8px;padding:1px 9px;font-size:.8em}.ben{list-style:none;padding:0;margin:0 auto 16px;width:fit-content}.ben li{margin:7px 0}.ben li::before{content:"✓";color:var(--v2);font-weight:800;margin-right:9px}
+.fo label{margin-top:12px}.fo select{font-size:18px;min-height:54px}.cu{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.pm{display:flex;gap:6px}.pm button{flex:none;width:50px;min-height:54px;font-size:24px;padding:0}.pm input{min-width:0;min-height:54px;text-align:center;font-size:19px;font-weight:700;padding:6px 2px}.pm input::-webkit-inner-spin-button{display:none}.ca{font-size:16px;margin:16px 0 2px;color:var(--v)}#tengo .it button{min-width:44px}
 </style></head><body>
 <header><img src="logo.webp" alt="Cooking Saludable" width="74" height="74"><div><h1 id="ti">Mi menú</h1><p id="su"></p></div></header><main id="app"></main>
 <nav aria-label="Secciones"><button data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 2v4M15 2v4M5 10h14M9 14h6M9 17h4"/></svg>Menú</button><button data-tab="casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>En casa</button><button data-tab="compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h9L20 7H7M10 20h.01M17 20h.01"/></svg>Compras</button><button data-tab="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 .01M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Ajustes</button></nav>
@@ -310,10 +311,33 @@ const fila=x=>{const q=S.casa[x.id]||0,on=q>0;return`<div class="it tg" id="f-${
 const cajaGente=()=>`<div class="box"><p><strong>${S.gente.length?"El menú es para "+(S.gente.length>1?S.gente.length+" personas":"1 persona"):"¿Para quiénes es el menú?"}</strong></p>${S.gente.length?`<ul>${S.gente.map(p=>`<li>${quien(p)}: ${esc(alerg(p))}</li>`).join("")}</ul>`:"<p>Con la edad y el sexo calculo las cantidades, y con sus alergias escojo los platillos.</p>"}${B("gente",S.gente.length?"Cambiar personas o alergias":"Agregar personas","","w")}</div>`;
 const titulo=ct=>{const n=Object.values(I).filter(x=>x.c==ct&&S.casa[x.id]>0).length;return`<span><i aria-hidden="true">${EMO[CATS.indexOf(ct)]}</i>${ct}</span><b>${n?`<span aria-label="${n} marcados">${n} ✓</span>`:""}</b>`};
 let abiertas={};
+const COMUN=["tortilla","huevo","pollo","res","jitomate","cebolla","papa","zanahoria","calabacita","platano","manzana","aguacate","arroz","frijol","panela","leche","atun","pan","aceite","ajo"];
+const XKILO={tortilla:33,huevo:16,platano:6.5,pera:5.5,manzana:5.5,aguacate:5,durazno:8,mango:3.5,naranja:5,tostada:80};
+// Unidades posibles de cada producto: [una, varias, equivalencia interna, paso]
+function unis(i){const x=I[i];if(x.u=="sí")return[];const k=["kilo","kilos",1000,.25],o=[],mete=m=>{if(m&&!o.some(z=>z[0]==m[0]))o.push(m)};
+ if(i=="tortilla")mete(["kilo","kilos",33,.25]);
+ mete([...med(i,1).slice(0,3),med(i,1)[0]=="kilo"?.25:1]);
+ if(x.u=="g"&&!x.id.startsWith("u"))mete(k);
+ if(XKILO[i])mete(["kilo","kilos",XKILO[i],.25]);
+ if(x.u=="g"&&x.p>14)mete(["pieza","piezas",MED[i]&&MED[i][0][0]=="pieza"?MED[i][0][2]:x.p,1]);
+ if(x.u=="pieza"&&MED[i])mete(["pieza","piezas",1,1]);
+ if(x.u=="ml")mete(["litro","litros",1000,.5]);
+ const c=med(i,0);if(/^(taza|cucharada)/.test(c[0]))mete(["taza","tazas",c[0].startsWith("taza")?c[2]:240,.5]);
+ return o}
+let fo={i:"",n:1,u:0};
+function vCant(){if(!fo.i)return"";if(I[fo.i].u=="sí")return'<p class="m" style="margin:10px 0 0">De este producto no hace falta cantidad.</p>';const l=unis(fo.i),m=l[fo.u]||l[0];
+ return`<div class="cu"><div><label for="fn">Cantidad</label><div class="pm">${B("menos","−",'aria-label="Menos"')}<input id="fn" type="number" inputmode="decimal" min="0" step="any" value="${fo.n}">${B("mas","+",'aria-label="Más"')}</div></div><div><label for="fu">Medida</label><select id="fu">${l.map((z,k)=>`<option value="${k}" ${k==fo.u?"selected":""}>${z[1][0].toUpperCase()+z[1].slice(1)}</option>`).join("")}</select></div></div><p class="m" id="fr" style="margin:8px 0 0">${resu(m)}</p>`}
+const resu=m=>fo.n>0?"Vas a agregar: "+dice(Math.round(fo.n*100)/100,m)+" de "+esc(I[fo.i].n.toLowerCase().replace(/ \(.*\)/,"")):"Escribe una cantidad mayor que cero.";
+const opc=i=>`<option value="${i}" ${ev(i)?"disabled":""}>${esc(I[i].n)}${ev(i)?" (alergia)":""}</option>`;
+function vForma(){return`<div class="box fo"><h2 style="margin:0 0 6px">Agrega lo que tienes o compraste</h2><label for="fi">Producto</label><select id="fi"><option value="">Elige de la lista</option><optgroup label="Lo más común">${COMUN.map(opc).join("")}</optgroup>${CATS.map(ct=>`<optgroup label="${ct}">${Object.values(I).filter(x=>x.c==ct).sort((a,b)=>a.n.localeCompare(b.n,"es")).map(x=>opc(x.id)).join("")}</optgroup>`).join("")}</select><div id="fc">${vCant()}</div><p></p>${B("pon1","+ Agregar","","p w g")}${B("ningr","¿No está en la lista? Agregar otro producto","","w")}</div>`}
+const unid=i=>unis(i).find(m=>m[0]==(S.uni||{})[i])||med(i,1);
+const tengo=i=>{const q=S.casa[i];if(I[i].u=="sí")return"sí hay";if(suf(q))return"suficiente";const m=unid(i),n=Math.round(q/m[2]*4)/4;return n>0?dice(n,m):"menos de ¼ de "+m[0]};
+function vTengo(){const l=Object.values(I).filter(x=>S.casa[x.id]>0);if(!l.length)return'<h2>Lo que tengo</h2><p class="m">Todavía no agregas nada.</p>';
+ return`<h2>Lo que tengo (${l.length})</h2>`+CATS.map((ct,k)=>{const z=l.filter(x=>x.c==ct);return z.length?`<h3 class="ca"><i aria-hidden="true">${EMO[k]}</i>${ct}</h3>`+z.map(x=>`<div class="it"><span class="n">${esc(x.n)}<small>${tengo(x.id)}</small></span>${x.u=="sí"?"":B("edita","Cambiar",`data-v="${x.id}"`)}${B("quita","✕",`data-v="${x.id}" aria-label="Quitar ${esc(x.n)}"`)}</div>`).join(""):""}).join("")}
 function vCasa(){
- return cajaGente()+`<p><strong>Toca cada lista y marca lo que tienes.</strong> La cantidad es opcional.</p>${CATS.map((ct,k)=>`<details class="cat" data-c="${k}" ${abiertas[k]?"open":""}><summary id="s-${k}">${titulo(ct)}</summary>${Object.values(I).filter(x=>x.c==ct).map(fila).join("")}</details>`).join("")}
- <p></p>${B("nuevo","Hacer menú y ver qué comprar",'data-v="compras"',"p w")}${S.plan?`<p></p>${B("ir","Qué me falta para mi menú actual",'data-v="compras"',"w")}`:""}
- <h2>También puedes escribirlo o dictarlo</h2><div class="box"><label for="lista" style="margin-top:0">Lo que compraste o tienes</label><textarea id="lista" rows="3" placeholder="1 kg de pollo, 3 aguacates, 2 latas de atún, orégano"></textarea><p></p>${B("leer","Agregar a mi cocina","","w")}</div>${B("ningr","Agregar un producto que no está","","w")}`}
+ return(S.gente.length?"":cajaGente())+vForma()+`${B("nuevo","Hacer menú y ver qué comprar",'data-v="compras"',"p w g")}${S.plan?B("ir","Ver qué me falta para mi menú",'data-v="compras"',"w"):""}<div id="tengo">${vTengo()}</div>
+ <details class="cat" style="margin-top:18px" data-c="m" ${abiertas.m?"open":""}><summary>Marcar varios sin cantidad</summary><p class="m">Marca lo que tienes. Si no pones cantidad, entiendo que hay suficiente.</p>${CATS.map((ct,k)=>`<details class="cat" data-c="${k}" ${abiertas[k]?"open":""}><summary id="s-${k}">${titulo(ct)}</summary>${Object.values(I).filter(x=>x.c==ct).map(fila).join("")}</details>`).join("")}</details>
+ <details class="cat" data-c="e" ${abiertas.e?"open":""}><summary>Escribir o dictar una lista</summary><label for="lista">Lo que compraste o tienes</label><textarea id="lista" rows="3" placeholder="1 kilo de pollo, 3 aguacates, 2 latas de atún"></textarea><p></p>${B("leer","Agregar a mi cocina","","w")}<p></p></details>${S.gente.length?cajaGente():""}`}
 function vCompras(c){const ids=Object.keys(c.need);let h="";
  if(!S.plan)h+=`<div class="box"><p>Haz tu menú y aquí aparecerá lo que te falta.</p>${B("nuevo","Hacer mi menú","","p w")}</div>`;
  else if(!ids.length)h+='<div class="box"><p style="margin:0"><strong>No te falta nada para este menú.</strong></p></div>';
@@ -322,7 +346,7 @@ function vCompras(c){const ids=Object.keys(c.need);let h="";
  h+=`<p></p><div class="r">${B("todo","Compré todo")}${B("copiar","Copiar lista")}</div>`}
  const uso=Object.keys(c.total).filter(i=>S.casa[i]>0&&!c.need[i]);
  if(uso.length)h+=`<details class="cat" style="margin-top:18px"><summary>De tu casa vas a usar<b>${uso.length}</b></summary><p class="m">Revisa que te alcance para la semana. Si no, dime cuánto tienes y agrego lo que falta a la lista.</p>${uso.map(i=>`<div class="it"><span class="n">${esc(I[i].n)}${I[i].u=="sí"?"":`<small>Necesitas ${comp(i,c.total[i]).t}</small>`}</span>${B("noalc","No alcanza",`data-v="${i}"`)}</div>`).join("")}</details>`;
- h+=`<h2>Otras cosas</h2>`+S.extra.map((x,i)=>`<div class="it"><span class="n">${esc(x)}</span>${B("xq","Quitar",`data-v="${i}"`)}</div>`).join("")+`<label for="ex">Agregar a la lista</label><div class="r"><input id="ex" placeholder="Canela, orégano, jabón" style="flex:2">${B("xa","Agregar")}</div>`;
+ h+=`<p></p>${B("ir","+ Agregar algo que compré",'data-v="casa"',"w")}<h2>Otras cosas</h2>`+S.extra.map((x,i)=>`<div class="it"><span class="n">${esc(x)}</span>${B("xq","Quitar",`data-v="${i}"`)}</div>`).join("")+`<label for="ex">Agregar a la lista</label><div class="r"><input id="ex" placeholder="Canela, orégano, jabón" style="flex:2">${B("xa","Agregar")}</div>`;
  return h}
 function vAjustes(){
  return cajaGente()+`<h2>Sopas con jitomate y chile</h2><label class="it" style="margin:0"><input type="checkbox" id="sop" ${S.sopas?"checked":""}><span class="n">Incluir sopas con jitomate, tomate, cebolla y chile</span></label><p class="m">Salen solo en la comida, máximo 3 por semana. Quita la marca si el jitomate, la cebolla o el chile te caen mal.</p>
@@ -385,6 +409,14 @@ const A={
   try{const r=await pide({a:"entrar",clave:p});if(r.ok){recibe(r,r.ficha);abreTodo();if($("#dlg").open)cierra();tab=S.plan?"menu":"casa";draw();scrollTo(0,0);return}err(MSG[r.e]||"No se pudo entrar. Intenta de nuevo.")}
   catch(e){err("No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.")}b.disabled=false;b.textContent="Entrar"},
  gratis,volver(){motivo="";gratis()},pro:()=>pro(),
+ menos(){const m=unis(fo.i)[fo.u];fo.n=Math.max(m[3],Math.round((fo.n-m[3])*100)/100);$("#fc").innerHTML=vCant()},
+ mas(){const m=unis(fo.i)[fo.u];fo.n=Math.round((fo.n+m[3])*100)/100;$("#fc").innerHTML=vCant()},
+ pon1(){if(!fo.i){toast("Primero elige un producto de la lista.");$("#fi").focus();return}const i=fo.i,x=I[i];if(ev(i)){toast("Alguien en casa no puede comerlo.");return}
+  if(x.u=="sí")S.casa[i]=1;else{if(!(fo.n>0)){toast("Escribe una cantidad mayor que cero.");return}const q=fo.n*unis(i)[fo.u][2];S.uni={...(S.uni||{}),[i]:unis(i)[fo.u][0]};S.casa[i]=r2((suf(S.casa[i]||0)?0:S.casa[i]||0)+q)}
+  fo={i:"",n:1,u:0};save();const y=scrollY;draw();scrollTo(0,y);toast(x.n+": "+tengo(i)+(x.u=="sí"?"":" en casa."));$("#fi").focus({preventScroll:true})},
+ quita(i){delete S.casa[i];save();const y=scrollY;draw();scrollTo(0,y)},
+ edita(i){const m=unid(i),q=S.casa[i];abre(`<h2>${esc(I[i].n)}</h2><label for="eq">¿Cuánto tienes? (${m[1]})</label><input id="eq" type="number" inputmode="decimal" min="0" step="any" value="${suf(q)?"":r2(q/m[2])}"><p></p><div class="r">${B("cerrar","Cancelar")}${B("edok","Guardar",`data-v="${i}"`,"p")}</div>`);$("#eq").select()},
+ edok(i){const v=$("#eq").value.trim(),q=+v*unid(i)[2];if(v==="")S.casa[i]=MUCHO;else if(q>0)S.casa[i]=r2(q);else delete S.casa[i];save();cierra();const y=scrollY;draw();scrollTo(0,y)},
  sis(v){sis=v;document.querySelectorAll("[data-so]").forEach(x=>x.hidden=x.dataset.so!=v);document.querySelectorAll("[data-a=sis]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==v))},
  video(){fase="video";draw();scrollTo(0,0);toca()},
  async instala(){if(!inst)return;const p=inst;inst=null;p.prompt();try{await p.userChoice}catch(e){}const x=$("#ins");if(x)x.hidden=true},
@@ -425,14 +457,17 @@ const A={
  brec(id){if(!confirm("¿Borrar esta receta?"))return;S.rec=S.rec.filter(x=>x.id!=id);if(S.plan)S.plan.days=S.plan.days.map(w=>w.map(m=>m&&m.r==id?null:m));cat();save();draw()},
  exp(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="respaldo-menu.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},
  imp(){$("#arch").click()}};
-function pinta(i){const k=CATS.indexOf(I[i].c);$("#s-"+k).innerHTML=titulo(CATS[k]);const n=Object.keys(calc().need).length+S.extra.length;$('nav [data-tab=compras]').innerHTML=ICO.compras+"Compras"+(n?` <b>${n}</b>`:"")}
+function pinta(i){$("#tengo").innerHTML=vTengo();const k=CATS.indexOf(I[i].c);$("#s-"+k).innerHTML=titulo(CATS[k]);const n=Object.keys(calc().need).length+S.extra.length;$('nav [data-tab=compras]').innerHTML=ICO.compras+"Compras"+(n?` <b>${n}</b>`:"")}
 document.addEventListener("toggle",e=>{if(e.target.dataset&&e.target.dataset.c)abiertas[e.target.dataset.c]=e.target.open},true);
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tab)A.ir(b.dataset.tab);else if(b.dataset.a){const a=b.dataset.a;if(demo&&!LIBRE.includes(a))A.clave();else A[a](b.dataset.v,b)}});
+document.addEventListener("input",e=>{if(e.target.id=="fn"){fo.n=+e.target.value;$("#fr").innerHTML=resu(unis(fo.i)[fo.u])}});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="pw"){const b=$('[data-a="entra"]');if(!b.disabled)b.click()}});
 document.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.ga){$("#gx"+t.dataset.ga).hidden=t.value!="si";return}
  if(t.dataset.gg||t.dataset.gi){const[i,j]=(t.dataset.gg||t.dataset.gi).split(":"),ids=t.dataset.gg?GR[j][1]:[j],a=new Set(gt[i].al||[]);ids.forEach(x=>t.checked?a.add(x):a.delete(x));gt[i].al=[...a];
   $("#dlg").querySelectorAll(`[data-gi^="${i}:"]`).forEach(x=>x.checked=a.has(x.dataset.gi.split(":")[1]));$("#dlg").querySelectorAll(`[data-gg^="${i}:"]`).forEach(x=>x.checked=GR[x.dataset.gg.split(":")[1]][1].every(y=>a.has(y)));return}
+ if(t.id=="fi"){fo={i:t.value,n:1,u:0};$("#fc").innerHTML=vCant();return}
+ if(t.id=="fu"){fo.u=+t.value;fo.n=Math.max(unis(fo.i)[fo.u][3],fo.n);$("#fc").innerHTML=vCant();$("#fu").focus();return}
  if("ver"in t.dataset)$("#dlg").querySelectorAll("#pw,#p1,#p2").forEach(x=>x.type=t.checked?"text":"password");
  else if(t.dataset.t){const i=t.dataset.t;if(t.checked)S.casa[i]=I[i].u=="sí"?1:MUCHO;else delete S.casa[i];save();$("#f-"+i).outerHTML=fila(I[i]);$(`[data-t="${i}"]`).focus();pinta(i)}
  else if(t.id=="sop"){S.sopas=t.checked;limpiaPlan();save();toast(t.checked?"Las sopas saldrán en tu próximo menú.":"Quité esas sopas de tu menú.")}
